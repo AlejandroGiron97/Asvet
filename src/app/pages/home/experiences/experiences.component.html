@@ -18,22 +18,15 @@
 
               <div class="grid md:grid-cols-2 gap-4 md:gap-10">
 
-                @for (experience of slide; track experience.url) {
+                @for (resena of slide; track resena) {
                 <div class="flex flex-col items-center">
 
                   <!-- Imagen: compacta en móvil, grande en desktop -->
-                  <img [src]="experience.url"
+                  <img [src]="resena"
                       loading="lazy"
                       decoding="async"
                       alt="Captura de la reseña de un cliente"
-                      class="w-full h-40 md:h-80 object-contain mb-2 md:mb-5">
-
-                  <!-- Texto del comentario: compacto en móvil, grande en desktop -->
-                  <div class="text-center px-1 md:px-4">
-                    <p class="text-sm md:text-xl text-gray-700 dark:text-gray-300 mb-2 md:mb-5 italic leading-tight md:leading-relaxed">
-                      "{{ experience.comment }}"
-                    </p>
-                  </div>
+                      class="w-full h-40 md:h-80 object-contain">
 
                 </div>
                 }
