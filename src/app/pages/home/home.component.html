@@ -10,14 +10,14 @@
                 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl group">
 
       <!-- ── Slides ── -->
-      @for (slide of slides; track slide.urlDesktop; let i = $index) {
-      <div            class="absolute inset-0 transition-opacity duration-700 ease-in-out"
+      @for (slide of slides; track slide.escritorio; let i = $index) {
+      <div class="absolute inset-0 transition-opacity duration-700 ease-in-out"
            [class]="i === carrusel.indice() ? 'opacity-100 z-10' : 'opacity-0 z-0'"
            [attr.aria-hidden]="i !== carrusel.indice()">
 
         <picture class="w-full h-full block">
-          <source media="(max-width: 768px)" [srcset]="slide.urlMobile">
-          <img [src]="slide.urlDesktop"
+          <source media="(max-width: 768px)" [srcset]="slide.movil">
+          <img [src]="slide.escritorio"
                class="w-full h-full object-contain md:object-cover bg-gray-100 dark:bg-gray-900"
                width="1920"
                height="960"
@@ -30,34 +30,24 @@
       }
 
       <!-- ── Flechas hover desktop ── -->
-      <button (click)="carrusel.anterior()"
+      <button type="button" (click)="carrusel.anterior()"
               aria-label="Imagen anterior"
               class="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 z-30
                      bg-marca-oscuro/70 hover:bg-acento hover:text-marca-oscuro text-white rounded-full p-2.5 md:p-3
                      transition-all shadow-xl
                      opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hidden md:flex items-center justify-center">
-        <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
-        </svg>
+        <app-icono nombre="anterior" tamano="w-5 h-5 md:w-6 md:h-6" [grosor]="2.5" />
       </button>
-      <button (click)="carrusel.siguiente()"
+      <button type="button" (click)="carrusel.siguiente()"
               aria-label="Imagen siguiente"
               class="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 z-30
                      bg-marca-oscuro/70 hover:bg-acento hover:text-marca-oscuro text-white rounded-full p-2.5 md:p-3
                      transition-all shadow-xl
                      opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hidden md:flex items-center justify-center">
-        <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
-        </svg>
+        <app-icono nombre="siguiente" tamano="w-5 h-5 md:w-6 md:h-6" [grosor]="2.5" />
       </button>
 
-      <button type="button" (click)="carrusel.alternarPausa()"
-              [attr.aria-label]="carrusel.pausado() ? 'Reanudar imágenes' : 'Pausar imágenes'"
-              class="absolute right-3 bottom-3 z-30 bg-marca-oscuro/80 hover:bg-marca-texto text-white rounded-full p-2.5 transition-colors">
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path [attr.d]="carrusel.pausado() ? 'M8 5v14l11-7z' : 'M6 5h4v14H6zM14 5h4v14h-4z'"/>
-        </svg>
-      </button>
+      <app-boton-pausa [carrusel]="carrusel" contenido="imágenes" clases="absolute right-3 bottom-3 z-30 bg-marca-oscuro/80 hover:bg-marca-texto text-white rounded-full p-2.5 transition-colors" />
 
     </div>
   </div>
@@ -72,7 +62,7 @@
     <div class="flex flex-row justify-center gap-3 sm:gap-4">
       @for (sede of sedes; track sede.id) {
         <a [href]="urlCita(sede)" target="_blank" rel="noopener"
-           (click)="conversion.registrar()"
+           appEnlaceContacto
            class="flex items-center gap-2 sm:gap-3 bg-acento hover:bg-acento-hover text-marca-oscuro
                   font-bold px-4 py-2.5 sm:px-6 sm:py-3 rounded-full text-sm sm:text-base
                   transition-all duration-300 hover:scale-105 shadow-md group/btn">
@@ -86,90 +76,25 @@
 </section>
 
 
-<!-- ═══════════════════════════════════════
-     SERVICIOS — carga al hacer scroll
-════════════════════════════════════════ -->
-<div id="servicios" class="scroll-mt-20">
-@defer (on viewport; on idle) {
-  <app-services></app-services>
-} @placeholder (minimum 400ms) {
-  <section class="py-24 bg-gray-50/90 dark:bg-gray-900/90">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16 space-y-4">
-        <div class="h-10 w-64 bg-gray-200 dark:bg-gray-700 rounded-full mx-auto animate-pulse"></div>
-        <div class="h-4 w-80 bg-gray-200 dark:bg-gray-700 rounded-full mx-auto animate-pulse"></div>
-        <div class="h-1.5 w-28 bg-gray-200 dark:bg-gray-700 rounded-full mx-auto animate-pulse"></div>
-      </div>
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8">
-        @for (i of [1,2,3,4,5,6,7,8]; track i) {<div
-             class="bg-white dark:bg-gray-800 rounded-2xl md:rounded-3xl overflow-hidden shadow-sm">
-          <div class="h-32 md:h-56 lg:h-64 bg-gray-200 dark:bg-gray-700 animate-pulse"></div>
-          <div class="p-4 md:p-6 space-y-3">
-            <div class="h-5 bg-gray-200 dark:bg-gray-700 rounded-full animate-pulse"></div>
-            <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded-full animate-pulse w-3/4 mx-auto hidden md:block"></div>
-            <div class="h-9 bg-gray-200 dark:bg-gray-700 rounded-full animate-pulse mt-2"></div>
-          </div>
-        </div>}
-      </div>
-    </div>
-  </section>
-}
+<!-- Las secciones se cargan por separado para que el inicio aparezca antes -->
+<div [id]="secciones.servicios" class="scroll-mt-20">
+  @defer (on viewport; on idle) {
+    <app-services />
+  } @placeholder (minimum 400ms) {
+    <app-esqueleto-seccion [cantidad]="8" rejilla="grid-cols-2 md:grid-cols-3 lg:grid-cols-4" altoImagen="h-44 md:h-56 lg:h-64" />
+  }
 </div>
 
-
-<!-- ═══════════════════════════════════════
-     EXPERIENCIAS — carga al hacer scroll
-════════════════════════════════════════ -->
 @defer (on viewport; on idle) {
-  <app-experiences></app-experiences>
+  <app-experiences />
 } @placeholder (minimum 400ms) {
-  <section class="py-16 bg-gray-50/90 dark:bg-gray-900/90">
-    <div class="max-w-4xl mx-auto px-4">
-      <div class="h-10 w-56 bg-gray-200 dark:bg-gray-700 rounded-full mx-auto mb-16 animate-pulse"></div>
-      <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="space-y-4">
-            <div class="h-52 bg-gray-200 dark:bg-gray-700 rounded-xl animate-pulse"></div>
-            <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded-full animate-pulse w-3/4 mx-auto"></div>
-          </div>
-          <div class="space-y-4 hidden md:block">
-            <div class="h-52 bg-gray-200 dark:bg-gray-700 rounded-xl animate-pulse"></div>
-            <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded-full animate-pulse w-3/4 mx-auto"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <app-esqueleto-seccion [cantidad]="2" />
 }
 
-
-<!-- ═══════════════════════════════════════
-     SEDES — carga al hacer scroll
-════════════════════════════════════════ -->
-<div id="sedes" class="scroll-mt-20">
-@defer (on viewport; on idle) {
-  <app-locations [sedeSeleccionada]="sedeActiva()"></app-locations>
-} @placeholder (minimum 400ms) {
-  <section class="py-24 bg-gray-50/90 dark:bg-gray-900/90">
-    <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16 space-y-4">
-        <div class="h-10 w-48 bg-gray-200 dark:bg-gray-700 rounded-full mx-auto animate-pulse"></div>
-        <div class="h-4 w-72 bg-gray-200 dark:bg-gray-700 rounded-full mx-auto animate-pulse"></div>
-        <div class="h-1.5 w-24 bg-gray-200 dark:bg-gray-700 rounded-full mx-auto animate-pulse"></div>
-      </div>
-      <div class="grid grid-cols-1 xl:grid-cols-2 gap-12">
-        @for (i of [1,2]; track i) {<div class="bg-white dark:bg-gray-800 rounded-[2rem] overflow-hidden shadow-xl">
-          <div class="h-10 w-48 bg-gray-100 dark:bg-gray-700 animate-pulse mx-auto mt-6 rounded-full"></div>
-          <div class="h-72 sm:h-96 bg-gray-200 dark:bg-gray-700 animate-pulse mt-4"></div>
-          <div class="p-8 space-y-3">
-            <div class="h-6 w-64 bg-gray-200 dark:bg-gray-700 rounded-full animate-pulse"></div>
-            <div class="h-14 bg-gray-200 dark:bg-gray-700 rounded-xl animate-pulse"></div>
-            <div class="h-14 bg-gray-200 dark:bg-gray-700 rounded-xl animate-pulse"></div>
-            <div class="h-14 bg-gray-200 dark:bg-gray-700 rounded-xl animate-pulse"></div>
-          </div>
-        </div>}
-      </div>
-    </div>
-  </section>
-}
+<div [id]="secciones.sedes" class="scroll-mt-20">
+  @defer (on viewport; on idle) {
+    <app-locations [sedeSeleccionada]="sedeActiva()" />
+  } @placeholder (minimum 400ms) {
+    <app-esqueleto-seccion [cantidad]="2" rejilla="xl:grid-cols-2" altoImagen="h-72 sm:h-96" />
+  }
 </div>

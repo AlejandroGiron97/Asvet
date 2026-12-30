@@ -1,23 +1,23 @@
 import { Routes } from '@angular/router';
+import { RUTAS } from '@core/config/rutas';
+import { SEO } from '@core/config/seo';
+import { seoDeRuta } from '@core/services/seo.strategy';
 
 export const routes: Routes = [
   {
-    path: '',
-    title: 'ASVET | Clínica Veterinaria Manizales y Pereira',
-    data: { descripcion: 'ASVET Clínica Veterinaria en Manizales y Pereira. Consulta, cirugía, hospitalización 24/7, laboratorio, ecografía y estética canina. Agenda tu cita por WhatsApp.' },
+    path: RUTAS.inicio,
+    ...seoDeRuta(SEO.inicio),
     loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent)
   },
   {
-    path: 'empleos',
-    title: 'Trabaja con nosotros | ASVET Clínica Veterinaria',
-    data: { descripcion: 'Vacantes en ASVET Clínica Veterinaria: médico veterinario y auxiliar de veterinaria. Envía tu hoja de vida por WhatsApp.' },
-    loadComponent: () => import('./components/empleos/empleos.component').then(m => m.EmpleosComponent)
+    path: RUTAS.empleos,
+    ...seoDeRuta(SEO.empleos),
+    loadComponent: () => import('./pages/empleos/empleos.component').then(m => m.EmpleosComponent)
   },
   {
-    path: 'especializaciones',
-    title: 'Especialidades veterinarias en Manizales y Pereira | ASVET',
-    data: { descripcion: 'Ortopedia, neurología, dermatología, cardiología, oftalmología, oncología y más especialidades veterinarias en Manizales y Pereira.' },
+    path: RUTAS.especialidades,
+    ...seoDeRuta(SEO.especialidades),
     loadComponent: () => import('./pages/especializaciones/especializaciones.component').then(m => m.EspecializacionesComponent)
   },
-  { path: '**', redirectTo: '' }
+  { path: '**', redirectTo: RUTAS.inicio }
 ];

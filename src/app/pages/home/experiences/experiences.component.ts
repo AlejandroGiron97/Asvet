@@ -1,23 +1,20 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { TituloSeccionComponent } from '../../../components/titulo-seccion/titulo-seccion.component';
-import { Carrusel } from '../../../core/carrusel';
+import { RESENAS } from '@core/data/galerias';
+import { crearCarrusel } from '@core/utils/carrusel';
+import { enGrupos } from '@core/utils/en-grupos';
+import { BotonPausaComponent } from '@shared/boton-pausa/boton-pausa.component';
+import { IconoComponent } from '@shared/icono/icono.component';
+import { TituloSeccionComponent } from '@shared/titulo-seccion/titulo-seccion.component';
 
-const TOTAL_RESENAS = 12;
-const POR_SLIDE = 2;
+const RESENAS_POR_SLIDE = 2;
 
 @Component({
   selector: 'app-experiences',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TituloSeccionComponent],
+  imports: [BotonPausaComponent, IconoComponent, TituloSeccionComponent],
   templateUrl: './experiences.component.html'
 })
 export class ExperiencesComponent {
-  private readonly resenas = Array.from({ length: TOTAL_RESENAS }, (_, i) => `img/v2/comen_${i + 1}.webp`);
-
-  readonly slides = Array.from(
-    { length: Math.ceil(this.resenas.length / POR_SLIDE) },
-    (_, i) => this.resenas.slice(i * POR_SLIDE, (i + 1) * POR_SLIDE)
-  );
-  readonly carrusel = new Carrusel(this.slides.length);
+  readonly slides = enGrupos(RESENAS, RESENAS_POR_SLIDE);
+  readonly carrusel = crearCarrusel(this.slides.length);
 }

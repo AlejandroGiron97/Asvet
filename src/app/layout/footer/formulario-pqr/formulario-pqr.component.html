@@ -1,0 +1,45 @@
+<div class="bg-marca-profundo p-6 rounded-3xl shadow-2xl border border-marca/30 relative w-full">
+  <h2 class="text-xl font-bold mb-2 flex items-center gap-2">
+    Buzón de PQR <span>✉️</span>
+  </h2>
+  <p class="text-gray-300 text-xs mb-5">Tu opinión nos ayuda a mejorar. Escríbenos directamente a gerencia.</p>
+
+  <form #formulario (submit)="enviar($event, motivoInput.value, mensajeInput.value)" class="flex flex-col gap-3">
+
+    @if (estado() === 'incompleto') {
+    <p role="alert" class="text-red-400 text-xs font-semibold animate-pulse mb-1">
+      ⚠️ Por favor, llena todos los campos.
+    </p>
+    }
+
+    <input #motivoInput aria-label="Motivo" type="text" placeholder="Motivo (Ej: Sugerencia, Atención recibida, Felicitación...)" [disabled]="estado() === 'enviando'"
+           (input)="corregir()"
+           [class]="clasesBorde()"
+           class="w-full px-4 py-3 rounded-xl bg-marca-oscuro text-white placeholder-gray-300 border focus:outline-none focus:ring-1 transition-all disabled:opacity-50 text-sm">
+
+    <textarea #mensajeInput aria-label="Mensaje" rows="2" placeholder="Por favor, detalla tu experiencia o comentario aquí..." [disabled]="estado() === 'enviando'"
+              (input)="corregir()"
+              [class]="clasesBorde()"
+              class="w-full px-4 py-3 rounded-xl bg-marca-oscuro text-white placeholder-gray-300 border focus:outline-none focus:ring-1 transition-all resize-none disabled:opacity-50 text-sm"></textarea>
+
+    <button type="submit" [disabled]="estado() === 'enviando'"
+            class="bg-acento hover:bg-acento-hover text-marca-oscuro font-bold py-3 px-6 rounded-xl transition-all shadow-lg hover:scale-105 flex justify-center items-center gap-2 disabled:opacity-70 disabled:hover:scale-100 cursor-pointer text-sm mt-1">
+      @if (estado() === 'enviando') {
+        <span>Abriendo WhatsApp... ⏳</span>
+      } @else if (estado() !== 'enviado') {
+        <span>Enviar a WhatsApp</span>
+        <app-icono nombre="enviar" tamano="w-4 h-4" />
+      }
+    </button>
+  </form>
+
+  @if (estado() === 'enviado') {
+  <div class="absolute inset-0 bg-marca-profundo rounded-3xl flex flex-col items-center justify-center p-6 text-center animate-fadeIn z-10">
+    <div class="w-14 h-14 bg-whatsapp rounded-full flex items-center justify-center mb-4">
+      <app-icono nombre="listo" tamano="w-7 h-7" [grosor]="3" />
+    </div>
+    <h3 class="text-lg font-bold text-white mb-2">¡Mensaje Preparado!</h3>
+    <p class="text-gray-300 text-xs">Gracias por escribirnos. Continúa en WhatsApp para enviarlo a gerencia.</p>
+  </div>
+  }
+</div>
