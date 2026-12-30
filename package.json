@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "e2e": "ng build --output-path dist/e2e && node e2e/e2e.js"
+    "e2e": "ng build --output-path dist/e2e && node e2e/e2e.js",
+    "verificar": "node scripts/verificar.mjs"
   },
   "private": true,
   "dependencies": {

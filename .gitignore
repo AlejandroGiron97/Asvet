@@ -43,3 +43,8 @@ Thumbs.db
 
 # E2E
 /e2e/resultados
+
+# Claude Code (configuración personal)
+/.claude/settings.local.json
+/.claude/worktrees
+/.claude/agent-memory-local
