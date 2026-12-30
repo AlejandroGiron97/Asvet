@@ -1,44 +1,54 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
-import { IconoComponent } from '../../components/icono/icono.component';
-import { Carrusel } from '../../core/carrusel';
-import { SedeId, SEDES, urlCita } from '../../core/contacto';
-import { ConversionService } from '../../services/conversion.service';
-import { ScrollService } from '../../services/scroll.service';
+import { MENSAJES } from '@core/config/mensajes';
+import { SECCIONES } from '@core/config/rutas';
+import { HERO } from '@core/data/galerias';
+import { esSedeId, SEDES } from '@core/data/sedes';
+import { Sede } from '@core/models/sede';
+import { ScrollService } from '@core/services/scroll.service';
+import { crearCarrusel } from '@core/utils/carrusel';
+import { urlWhatsApp } from '@core/utils/whatsapp';
+import { BotonPausaComponent } from '@shared/boton-pausa/boton-pausa.component';
+import { EnlaceContactoDirective } from '@shared/enlace-contacto/enlace-contacto.directive';
+import { IconoComponent } from '@shared/icono/icono.component';
+import { EsqueletoSeccionComponent } from './esqueleto-seccion/esqueleto-seccion.component';
 import { ExperiencesComponent } from './experiences/experiences.component';
 import { LocationsComponent } from './locations/locations.component';
 import { ServicesComponent } from './services/services.component';
 
 @Component({
   selector: 'app-home',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IconoComponent, ServicesComponent, LocationsComponent, ExperiencesComponent],
+  imports: [
+    BotonPausaComponent, EnlaceContactoDirective, EsqueletoSeccionComponent, IconoComponent,
+    ServicesComponent, LocationsComponent, ExperiencesComponent
+  ],
   templateUrl: './home.component.html'
 })
 export class HomeComponent {
-  private scroll = inject(ScrollService);
-  protected conversion = inject(ConversionService);
+  private readonly scroll = inject(ScrollService);
+  private readonly fragmento = toSignal(inject(ActivatedRoute).fragment, { initialValue: null });
 
-  readonly sedes = SEDES;
-  readonly urlCita = urlCita;
-  readonly slides = [1, 2, 3, 4].map(n => ({
-    urlDesktop: `img/v2/hero_${n}O.webp`,
-    urlMobile: `img/v2/hero_${n}O_movil.webp`
-  }));
+  protected readonly secciones = SECCIONES;
+  protected readonly slides = HERO;
+  protected readonly carrusel = crearCarrusel(this.slides.length);
+  protected readonly sedes = SEDES;
 
-  sedeActiva = signal<SedeId | 'ambas'>('ambas');
-  readonly carrusel = new Carrusel(this.slides.length);
+  /** Sede pedida en la URL (/#manizales, /#pereira); null muestra todas. */
+  readonly sedeActiva = computed(() => {
+    const fragmento = this.fragmento();
+    return esSedeId(fragmento) ? fragmento : null;
+  });
 
   constructor() {
-    // Permite enlazar directo a una sección o a una sola sede: /#sedes, /#manizales, /#pereira
-    inject(ActivatedRoute).fragment.pipe(takeUntilDestroyed()).subscribe(fragmento => {
-      const sede = SEDES.find(s => s.id === fragmento)?.id;
-      this.sedeActiva.set(sede ?? 'ambas');
-      if (sede) this.scroll.irASeccion('sedes');
-      else if (fragmento) this.scroll.irASeccion(fragmento);
+    effect(() => {
+      const seccion = this.sedeActiva() ? SECCIONES.sedes : this.fragmento();
+      if (seccion) this.scroll.irASeccion(seccion);
     });
   }
 
+  protected urlCita(sede: Sede): string {
+    return urlWhatsApp(sede.whatsapp, MENSAJES.cita(sede));
+  }
 }

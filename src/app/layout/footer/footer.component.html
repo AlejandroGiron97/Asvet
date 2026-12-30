@@ -1,0 +1,48 @@
+<footer class="relative bg-marca-oscuro text-white pt-20 pb-10 mt-20">
+
+  <div class="absolute top-0 left-0 w-full overflow-hidden leading-none z-10 transform -translate-y-[99%]">
+    <svg class="relative block w-full h-[50px] md:h-[80px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.93,197.36,97.66,241.69,82.83,283.47,64.25,321.39,56.44Z" class="fill-marca-oscuro"></path>
+    </svg>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+
+      <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
+        <img [src]="imagenes.logo" alt="Logo ASVET" width="77" height="96" loading="lazy" class="h-24 w-auto drop-shadow-md mb-4 mx-auto lg:mx-0">
+        <p class="text-white mb-6 leading-relaxed text-sm lg:text-base">
+          Excelencia veterinaria en cada detalle, cuidando a tu mascota con amor y tecnología.
+        </p>
+        <div class="flex items-center justify-center lg:justify-start">
+          <img [src]="imagenes.urgencias" alt="Urgencias 24 Horas" width="96" height="96" loading="lazy" class="h-24 lg:h-24 w-auto drop-shadow-md relative z-10 mr-[20px]">
+          <img [src]="imagenes.premio" alt="Premio Mejor Clínica" width="80" height="80" loading="lazy" class="h-16 lg:h-20 w-auto drop-shadow-lg filter brightness-110 relative z-10 -ml-4">
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center text-center lg:pt-4">
+        <h2 class="text-xl font-bold mb-6 text-white tracking-wide uppercase">Síguenos</h2>
+        <div class="flex gap-4">
+          @for (red of redes; track red.nombre) {
+            <a [href]="red.url"
+               target="_blank"
+               rel="noopener noreferrer"
+               [attr.aria-label]="red.nombre + ' ASVET'"
+               class="bg-marca-profundo p-4 rounded-full hover:bg-marca-texto transition-all duration-300 shadow-lg group hover:scale-110">
+              <app-icono [nombre]="red.icono" tamano="w-6 h-6 group-hover:scale-110 transition-transform" />
+            </a>
+          }
+        </div>
+      </div>
+
+      <app-formulario-pqr />
+
+    </div>
+
+    <div class="mt-16 border-t border-marca/30 pt-8 w-full text-center">
+      <p class="text-white text-sm tracking-wide">© {{ anio }} ASVET. Desarrollado con dedicación. Todos los derechos reservados.</p>
+    </div>
+
+  </div>
+</footer>
