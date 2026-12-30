@@ -1,35 +1,39 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, effect, ElementRef, inject, input, output, viewChild } from '@angular/core';
+import { Sede, SEDES, urlWhatsApp } from '../../core/contacto';
+import { ConversionService } from '../../services/conversion.service';
+import { IconoComponent } from '../icono/icono.component';
 
 @Component({
   selector: 'app-modal-agenda',
   standalone: true,
-  imports: [CommonModule],
-  templateUrl: './modal-agenda.component.html' // Apuntando a su propio HTML
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [IconoComponent],
+  templateUrl: './modal-agenda.component.html'
 })
 export class ModalAgendaComponent {
-  @Input() mostrar: boolean = false;
-  @Input() servicioSeleccionado: string = '';
-  @Output() cerrar = new EventEmitter<void>();
+  private conversion = inject(ConversionService);
 
-  agendarPorWhatsApp(sede: 'manizales' | 'pereira') {
-    let telefono = '';
+  mostrar = input(false);
+  servicioSeleccionado = input('');
+  cerrar = output<void>();
 
-    if (sede === 'manizales') {
-      telefono = '573117771849';
-    } else if (sede === 'pereira') {
-      telefono = '573007493929';
-    }
+  readonly sedes = SEDES;
+  private dialogo = viewChild<ElementRef<HTMLDialogElement>>('dialogo');
 
-    const mensaje = `Hola, deseo agendar el servicio de ${this.servicioSeleccionado}.`;
-    const urlWa = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+  constructor() {
+    // showModal() retiene el foco dentro del diálogo; al cerrar vuelve a donde estaba
+    effect(limpiar => {
+      const dialogo = this.dialogo()?.nativeElement;
+      if (!dialogo) return;
+      const previo = document.activeElement as HTMLElement | null;
+      dialogo.showModal();
+      limpiar(() => previo?.focus({ preventScroll: true }));
+    });
+  }
 
-    window.open(urlWa, '_blank');
-
-    // Conversión Google Ads — agenda por WhatsApp
-    (window as any).gtag('event', 'conversion', { send_to: 'AW-317889940' });
-
-    // Le decimos al componente padre que cierre el modal
+  agendarPorWhatsApp(sede: Sede): void {
+    window.open(urlWhatsApp(sede.whatsapp, `Hola, deseo agendar el servicio de ${this.servicioSeleccionado()}.`), '_blank');
+    this.conversion.registrar();
     this.cerrar.emit();
   }
 }

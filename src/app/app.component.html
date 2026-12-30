@@ -1,10 +1,15 @@
+<a href="#contenido" (click)="$event.preventDefault(); contenido.focus()"
+   class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-marca-oscuro focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">
+  Saltar al contenido
+</a>
 <app-header></app-header>
-<main>
+<!-- min-h-screen: evita que el footer salte mientras carga la página -->
+<main #contenido id="contenido" tabindex="-1" class="outline-none block min-h-screen">
   <router-outlet></router-outlet>
 </main>
 
 @defer (on idle) {
   <app-footer></app-footer>
 } @placeholder {
-  <div class="h-40 bg-gray-900/50"></div>
+  <div class="h-40 bg-marca-oscuro"></div>
 }

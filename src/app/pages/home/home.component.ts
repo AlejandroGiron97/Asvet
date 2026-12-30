@@ -1,74 +1,44 @@
-import { Component, inject, OnInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Router, NavigationEnd, RouterModule } from '@angular/router';
-import { filter } from 'rxjs/operators';
-import { ServicesComponent } from './services/services.component';
-import { LocationsComponent } from './locations/locations.component';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
+import { IconoComponent } from '../../components/icono/icono.component';
+import { Carrusel } from '../../core/carrusel';
+import { SedeId, SEDES, urlCita } from '../../core/contacto';
+import { ConversionService } from '../../services/conversion.service';
+import { ScrollService } from '../../services/scroll.service';
 import { ExperiencesComponent } from './experiences/experiences.component';
+import { LocationsComponent } from './locations/locations.component';
+import { ServicesComponent } from './services/services.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, ServicesComponent, LocationsComponent, ExperiencesComponent],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.scss'
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [IconoComponent, ServicesComponent, LocationsComponent, ExperiencesComponent],
+  templateUrl: './home.component.html'
 })
-export class HomeComponent implements OnInit, OnDestroy {
-  private router = inject(Router);
+export class HomeComponent {
+  private scroll = inject(ScrollService);
+  protected conversion = inject(ConversionService);
 
-  sedeActiva: 'manizales' | 'pereira' | 'ambas' = 'ambas';
-  currentIndex = 0;
-  private intervalId: any;
+  readonly sedes = SEDES;
+  readonly urlCita = urlCita;
+  readonly slides = [1, 2, 3, 4].map(n => ({
+    urlDesktop: `img/v2/hero_${n}O.webp`,
+    urlMobile: `img/v2/hero_${n}O_movil.webp`
+  }));
 
-  slides = [
-    { urlDesktop: 'img/hero_1O.webp', urlMobile: 'img/hero_1O.webp' },
-    { urlDesktop: 'img/hero_2O.webp', urlMobile: 'img/hero_2O.webp' },
-    { urlDesktop: 'img/hero_3O.webp', urlMobile: 'img/hero_3O.webp' },
-    { urlDesktop: 'img/hero_4O.webp', urlMobile: 'img/hero_4O.webp' }
-  ];
+  sedeActiva = signal<SedeId | 'ambas'>('ambas');
+  readonly carrusel = new Carrusel(this.slides.length);
 
-  ngOnInit() {
-    this.intervalId = setInterval(() => { this.nextSlide(); }, 5000);
-
-    this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd)
-    ).subscribe(() => {
-      const url      = this.router.url;
-      const fragment = this.router.routerState.snapshot.root.fragment;
-
-      if (url === '/') { this.sedeActiva = 'ambas'; this.currentIndex = 0; return; }
-      if (fragment === 'sedes')          { this.sedeActiva = 'ambas';     }
-      else if (fragment === 'manizales') { this.sedeActiva = 'manizales'; }
-      else if (fragment === 'pereira')   { this.sedeActiva = 'pereira';   }
+  constructor() {
+    // Permite enlazar directo a una sección o a una sola sede: /#sedes, /#manizales, /#pereira
+    inject(ActivatedRoute).fragment.pipe(takeUntilDestroyed()).subscribe(fragmento => {
+      const sede = SEDES.find(s => s.id === fragmento)?.id;
+      this.sedeActiva.set(sede ?? 'ambas');
+      if (sede) this.scroll.irASeccion('sedes');
+      else if (fragmento) this.scroll.irASeccion(fragmento);
     });
   }
 
-  ngOnDestroy() {
-    if (this.intervalId) clearInterval(this.intervalId);
-  }
-
-  nextSlide() { this.currentIndex = (this.currentIndex + 1) % this.slides.length; }
-  prevSlide() { this.currentIndex = (this.currentIndex - 1 + this.slides.length) % this.slides.length; }
-
-  goToSlide(index: number) {
-    this.currentIndex = index;
-    if (this.intervalId) clearInterval(this.intervalId);
-    this.intervalId = setInterval(() => { this.nextSlide(); }, 5000);
-  }
-
-  irASede(sede: 'manizales' | 'pereira') {
-    this.sedeActiva = sede;
-    this.router.navigate(['/'], { fragment: sede });
-    setTimeout(() => {
-      const el = document.getElementById('sedes');
-      if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      }
-    }, 100);
-  }
-
-  registrarConversion(): void {
-    (window as any).gtag('event', 'conversion', { send_to: 'AW-317889940' });
-  }
 }

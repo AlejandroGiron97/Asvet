@@ -1,47 +1,45 @@
-import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { ScrollService } from '../../services/scroll.service';
+
+interface Enlace {
+  texto: string;
+  emoji: string;
+  href: string;
+  ruta: string;
+  seccion?: string;
+}
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterModule],
-  templateUrl: './header.component.html',
-  styleUrl: './header.component.scss'
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './header.component.html'
 })
 export class HeaderComponent {
   private router = inject(Router);
-  menuAbierto = false;
+  private scroll = inject(ScrollService);
 
-  toggleMenu() { this.menuAbierto = !this.menuAbierto; }
+  menuAbierto = signal(false);
 
-  navegarA(seccion: string) {
-    this.menuAbierto = false;
-    this.router.navigate(['/'], { fragment: seccion });
-    setTimeout(() => {
-      const el = document.getElementById(seccion);
-      if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      }
-    }, 100);
-  }
+  readonly enlaces: readonly Enlace[] = [
+    { texto: 'Inicio', emoji: '🏠', href: '/', ruta: '/' },
+    { texto: 'Servicios', emoji: '🐾', href: '/#servicios', ruta: '/', seccion: 'servicios' },
+    { texto: 'Especialidades', emoji: '🩺', href: '/especializaciones', ruta: '/especializaciones' },
+    { texto: 'Nuestras Sedes', emoji: '🏥', href: '/#sedes', ruta: '/', seccion: 'sedes' },
+    { texto: 'Trabaja con nosotros', emoji: '💼', href: '/empleos', ruta: '/empleos' }
+  ];
 
-  irInicio() {
-    this.menuAbierto = false;
-    this.router.navigate(['/']);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  toggleMenu(): void { this.menuAbierto.update(v => !v); }
 
-  irAEmpleos() {
-    this.menuAbierto = false;
-    this.router.navigate(['/empleos']);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  async navegar(evento: MouseEvent, enlace: Enlace): Promise<void> {
+    // Ctrl/Cmd/Shift + clic abre en otra pestaña, como cualquier enlace
+    if (evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+    evento.preventDefault();
+    this.menuAbierto.set(false);
 
-  irAEspecializaciones() {
-    this.menuAbierto = false;
-    this.router.navigate(['/especializaciones']);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    await this.router.navigate([enlace.ruta], { fragment: enlace.seccion });
+    if (enlace.seccion) this.scroll.irASeccion(enlace.seccion);
+    else this.scroll.arriba();
   }
 }

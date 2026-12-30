@@ -1,28 +1,29 @@
 <div class="bg-white dark:bg-gray-800 rounded-2xl md:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl dark:shadow-gray-900/50 transition-all duration-300 flex flex-col h-full group hover:-translate-y-1">
 
-  <div class="h-44 md:h-56 lg:h-64 w-full overflow-hidden relative bg-gray-100 dark:bg-gray-700 cursor-pointer" (click)="clickAgendar()">
-    <img [src]="imagenUrl"
+  <div class="h-44 md:h-56 lg:h-64 w-full overflow-hidden relative bg-gray-100 dark:bg-gray-700 cursor-pointer" (click)="agendar.emit(titulo())">
+    <img [src]="imagenUrl()"
+         width="640" height="640"
          loading="lazy"
          decoding="async"
          class="w-full h-full object-contain md:object-cover group-hover:scale-110 transition-transform duration-700"
-         alt="{{ titulo }}">
-    <div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300"></div>
+         [alt]="titulo()">
   </div>
 
   <div class="p-4 md:p-6 text-center flex-grow flex flex-col justify-between">
     <div>
-      <h3 class="text-sm md:text-xl font-bold mb-2 text-[#459AAA] dark:text-[#459AAA] leading-tight">
-        {{ titulo }}
+      <h3 [attr.aria-level]="nivel()" class="text-sm md:text-xl font-bold mb-2 text-marca-texto dark:text-marca-claro leading-tight">
+        {{ titulo() }}
       </h3>
-      <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed italic hidden md:block mb-4">
-        {{ descripcion }}
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed italic hidden md:block mb-4">
+        {{ descripcion() }}
       </p>
     </div>
 
-    <button (click)="clickAgendar()"
-            class="mt-2 bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400
+    <button type="button" (click)="agendar.emit(titulo())"
+            [attr.aria-label]="'Agendar Cita: ' + titulo()"
+            class="mt-2 bg-acento-suave dark:bg-acento/15 text-acento-texto dark:text-acento-claro
                    font-bold py-2 px-4 rounded-full w-full text-sm md:text-base
-                   group-hover:bg-orange-500 group-hover:text-white dark:group-hover:bg-orange-500 dark:group-hover:text-white
+                   group-hover:bg-acento group-hover:text-marca-oscuro dark:group-hover:bg-acento dark:group-hover:text-marca-oscuro
                    transition-all duration-300">
       Agendar Cita
     </button>

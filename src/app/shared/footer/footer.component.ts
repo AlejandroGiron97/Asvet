@@ -1,21 +1,20 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { urlWhatsApp, WHATSAPP_PRINCIPAL } from '../../core/contacto';
+import { ConversionService } from '../../services/conversion.service';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [CommonModule],
-  templateUrl: './footer.component.html',
-  styleUrl: './footer.component.scss'
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './footer.component.html'
 })
 export class FooterComponent {
-  // Variables de estado visuales
-  enviando = false;
-  enviado = false;
-  errorFormulario = false; // Nueva variable para poner los bordes rojos si está vacío
+  private conversion = inject(ConversionService);
 
-  // El número de WhatsApp de Asvet
-  telefonoAsvet = '573117771849';
+  readonly anio = new Date().getFullYear();
+  enviando = signal(false);
+  enviado = signal(false);
+  errorFormulario = signal(false);
 
   // Recibimos el evento y directamente las cajas de texto del HTML
   enviarPQR(event: Event, motivoElement: HTMLInputElement, mensajeElement: HTMLTextAreaElement) {
@@ -27,33 +26,32 @@ export class FooterComponent {
 
     // 2. 🔥 VALIDACIÓN: Si falta alguno, activamos el error visual y no hacemos nada más
     if (!motivo || !mensaje) {
-      this.errorFormulario = true;
+      this.errorFormulario.set(true);
       return;
     }
 
     // 3. Si todo está bien, quitamos el error y mostramos que está "cargando"
-    this.errorFormulario = false;
-    this.enviando = true;
+    this.errorFormulario.set(false);
+    this.enviando.set(true);
 
     // 4. Armamos el texto para WhatsApp (Motivo en mayúsculas y negrita)
     const textoArmado = `*${motivo.toUpperCase()}*\n\n${mensaje}`;
-    const textoCodificado = encodeURIComponent(textoArmado);
-    const urlWhatsApp = `https://wa.me/${this.telefonoAsvet}?text=${textoCodificado}`;
+    const url = urlWhatsApp(WHATSAPP_PRINCIPAL, textoArmado);
 
     // 5. Pequeña pausa (UX) para que se vea el botón "Abriendo WhatsApp... ⏳"
     setTimeout(() => {
-      this.enviando = false;
-      this.enviado = true;
+      this.enviando.set(false);
+      this.enviado.set(true);
 
       // Abre WhatsApp en una pestaña nueva
-      window.open(urlWhatsApp, '_blank');
+      window.open(url, '_blank');
 
       // Conversión Google Ads — formulario PQR enviado
-      (window as any).gtag('event', 'conversion', { send_to: 'AW-317889940' });
+      this.conversion.registrar();
 
       // Después de 3 segundos, ocultamos el check verde y vaciamos las cajas de texto
       setTimeout(() => {
-        this.enviado = false;
+        this.enviado.set(false);
         motivoElement.value = '';
         mensajeElement.value = '';
       }, 3000);
