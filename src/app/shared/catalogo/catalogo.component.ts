@@ -25,9 +25,7 @@ import { TituloSeccionComponent } from '../titulo-seccion/titulo-seccion.compone
       </div>
     </section>
 
-    <app-modal-agenda [mostrar]="!!seleccionado()"
-                      [servicioSeleccionado]="seleccionado()"
-                      (cerrar)="seleccionado.set('')" />
+    <app-modal-agenda [(servicio)]="seleccionado" />
   `
 })
 export class CatalogoComponent {

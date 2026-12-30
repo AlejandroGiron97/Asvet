@@ -24,6 +24,7 @@ export class FormularioPqrComponent {
   private readonly formulario = viewChild.required<ElementRef<HTMLFormElement>>('formulario');
 
   protected readonly estado = signal<Estado>('editando');
+  protected readonly ocupado = computed(() => this.estado() === 'enviando' || this.estado() === 'enviado');
   protected readonly clasesBorde = computed(() => this.estado() === 'incompleto' ? BORDE_ERROR : BORDE_NORMAL);
 
   protected corregir(): void {
@@ -32,6 +33,9 @@ export class FormularioPqrComponent {
 
   protected enviar(evento: Event, motivo: string, mensaje: string): void {
     evento.preventDefault();
+    // Un doble clic puede llegar antes de que el botón se pinte deshabilitado
+    if (this.ocupado()) return;
+
     const [motivoLimpio, mensajeLimpio] = [motivo.trim(), mensaje.trim()];
 
     if (!motivoLimpio || !mensajeLimpio) {

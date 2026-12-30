@@ -9,3 +9,4 @@
 - **Reseñas sin frase debajo:** las frases no coincidían con lo que escribió cada cliente.
 - **`app-icono` usa `flex`, no `inline-flex`:** en línea hereda el alto del texto y agranda los botones.
 - **Lighthouse en móvil varía mucho entre corridas:** comparar siempre alternando versiones y con el portátil conectado a la corriente.
+- **El modal y la PQR revisan su estado antes de enviar:** sin zone.js el botón se deshabilita unos milisegundos después del clic, y un doble clic abría WhatsApp dos veces.

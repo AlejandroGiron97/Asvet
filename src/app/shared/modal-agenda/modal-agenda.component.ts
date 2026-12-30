@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DOCUMENT, effect, ElementRef, inject, input, output, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DOCUMENT, effect, ElementRef, inject, model, viewChild } from '@angular/core';
 import { MENSAJES } from '@core/config/mensajes';
 import { SEDES } from '@core/data/sedes';
 import { Sede } from '@core/models/sede';
@@ -16,9 +16,8 @@ export class ModalAgendaComponent {
   private readonly documento = inject(DOCUMENT);
   private readonly dialogo = viewChild<ElementRef<HTMLDialogElement>>('dialogo');
 
-  readonly mostrar = input(false);
-  readonly servicioSeleccionado = input('');
-  readonly cerrar = output<void>();
+  /** Servicio que se va a agendar. Vacío: el modal está cerrado. */
+  readonly servicio = model('');
 
   protected readonly sedes = SEDES;
 
@@ -34,7 +33,14 @@ export class ModalAgendaComponent {
   }
 
   protected agendar(sede: Sede): void {
-    this.contacto.abrirWhatsApp(sede.whatsapp, MENSAJES.servicio(this.servicioSeleccionado()));
-    this.cerrar.emit();
+    const servicio = this.servicio();
+    // Un doble clic puede llegar antes de que el modal se quite de la pantalla
+    if (!servicio) return;
+    this.cerrar();
+    this.contacto.abrirWhatsApp(sede.whatsapp, MENSAJES.servicio(servicio));
+  }
+
+  protected cerrar(): void {
+    this.servicio.set('');
   }
 }
