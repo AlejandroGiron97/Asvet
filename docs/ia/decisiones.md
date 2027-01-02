@@ -12,3 +12,4 @@
 - **El modal y la PQR revisan su estado antes de enviar:** sin zone.js el botón se deshabilita unos milisegundos después del clic, y un doble clic abría WhatsApp dos veces.
 - **Hojas de vida y PQR no cuentan como conversión:** no son clientes nuevos y desviaban los anuncios.
 - **Despliegue a mano en SiteGround:** lo nuevo primero, `index.html` al final, vaciar la caché y solo entonces borrar los JS viejos; la caché sigue entregando el `index.html` anterior. No borrar `.htaccess`: no está en el repo.
+- **Especializaciones se sigue cargando aparte:** incluirla en el paquete inicial subía el puntaje de Lighthouse a ratos, pero con red y procesador lentos de verdad no mejoró (3,8 s contra 3,9 s).
