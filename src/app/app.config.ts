@@ -1,11 +1,16 @@
-import { ApplicationConfig } from '@angular/core';
-import { provideRouter, withPreloading, PreloadAllModules } from '@angular/router';
+import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { PreloadAllModules, provideRouter, TitleStrategy, withPreloading } from '@angular/router';
+import { Analitica, GoogleAdsAnalitica } from '@core/services/analitica';
+import { SeoStrategy } from '@core/services/seo.strategy';
+import { ThemeService } from '@core/services/theme.service';
 import { routes } from './app.routes';
-import { provideHttpClient } from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withPreloading(PreloadAllModules)),
-    provideHttpClient()
+    provideAppInitializer(() => inject(ThemeService).aplicarSegunHora()),
+    { provide: TitleStrategy, useExisting: SeoStrategy },
+    { provide: Analitica, useExisting: GoogleAdsAnalitica }
   ]
 };

@@ -1,74 +1,54 @@
-import { Component, inject, OnInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Router, NavigationEnd, RouterModule } from '@angular/router';
-import { filter } from 'rxjs/operators';
-import { ServicesComponent } from './services/services.component';
-import { LocationsComponent } from './locations/locations.component';
+import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
+import { MENSAJES } from '@core/config/mensajes';
+import { SECCIONES } from '@core/config/rutas';
+import { HERO } from '@core/data/galerias';
+import { esSedeId, SEDES } from '@core/data/sedes';
+import { Sede } from '@core/models/sede';
+import { ScrollService } from '@core/services/scroll.service';
+import { crearCarrusel } from '@core/utils/carrusel';
+import { urlWhatsApp } from '@core/utils/whatsapp';
+import { BotonPausaComponent } from '@shared/boton-pausa/boton-pausa.component';
+import { EnlaceContactoDirective } from '@shared/enlace-contacto/enlace-contacto.directive';
+import { IconoComponent } from '@shared/icono/icono.component';
+import { EsqueletoSeccionComponent } from './esqueleto-seccion/esqueleto-seccion.component';
 import { ExperiencesComponent } from './experiences/experiences.component';
+import { LocationsComponent } from './locations/locations.component';
+import { ServicesComponent } from './services/services.component';
 
 @Component({
   selector: 'app-home',
-  standalone: true,
-  imports: [CommonModule, RouterModule, ServicesComponent, LocationsComponent, ExperiencesComponent],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.scss'
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    BotonPausaComponent, EnlaceContactoDirective, EsqueletoSeccionComponent, IconoComponent,
+    ServicesComponent, LocationsComponent, ExperiencesComponent
+  ],
+  templateUrl: './home.component.html'
 })
-export class HomeComponent implements OnInit, OnDestroy {
-  private router = inject(Router);
+export class HomeComponent {
+  private readonly scroll = inject(ScrollService);
+  private readonly fragmento = toSignal(inject(ActivatedRoute).fragment, { initialValue: null });
 
-  sedeActiva: 'manizales' | 'pereira' | 'ambas' = 'ambas';
-  currentIndex = 0;
-  private intervalId: any;
+  protected readonly secciones = SECCIONES;
+  protected readonly slides = HERO;
+  protected readonly carrusel = crearCarrusel(this.slides.length);
+  protected readonly sedes = SEDES;
 
-  slides = [
-    { urlDesktop: 'img/hero_1O.webp', urlMobile: 'img/hero_1O.webp' },
-    { urlDesktop: 'img/hero_2O.webp', urlMobile: 'img/hero_2O.webp' },
-    { urlDesktop: 'img/hero_3O.webp', urlMobile: 'img/hero_3O.webp' },
-    { urlDesktop: 'img/hero_4O.webp', urlMobile: 'img/hero_4O.webp' }
-  ];
+  /** Sede pedida en la URL (/#manizales, /#pereira); null muestra todas. */
+  readonly sedeActiva = computed(() => {
+    const fragmento = this.fragmento();
+    return esSedeId(fragmento) ? fragmento : null;
+  });
 
-  ngOnInit() {
-    this.intervalId = setInterval(() => { this.nextSlide(); }, 5000);
-
-    this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd)
-    ).subscribe(() => {
-      const url      = this.router.url;
-      const fragment = this.router.routerState.snapshot.root.fragment;
-
-      if (url === '/') { this.sedeActiva = 'ambas'; this.currentIndex = 0; return; }
-      if (fragment === 'sedes')          { this.sedeActiva = 'ambas';     }
-      else if (fragment === 'manizales') { this.sedeActiva = 'manizales'; }
-      else if (fragment === 'pereira')   { this.sedeActiva = 'pereira';   }
+  constructor() {
+    effect(() => {
+      const seccion = this.sedeActiva() ? SECCIONES.sedes : this.fragmento();
+      if (seccion) this.scroll.irASeccion(seccion);
     });
   }
 
-  ngOnDestroy() {
-    if (this.intervalId) clearInterval(this.intervalId);
-  }
-
-  nextSlide() { this.currentIndex = (this.currentIndex + 1) % this.slides.length; }
-  prevSlide() { this.currentIndex = (this.currentIndex - 1 + this.slides.length) % this.slides.length; }
-
-  goToSlide(index: number) {
-    this.currentIndex = index;
-    if (this.intervalId) clearInterval(this.intervalId);
-    this.intervalId = setInterval(() => { this.nextSlide(); }, 5000);
-  }
-
-  irASede(sede: 'manizales' | 'pereira') {
-    this.sedeActiva = sede;
-    this.router.navigate(['/'], { fragment: sede });
-    setTimeout(() => {
-      const el = document.getElementById('sedes');
-      if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      }
-    }, 100);
-  }
-
-  registrarConversion(): void {
-    (window as any).gtag('event', 'conversion', { send_to: 'AW-317889940' });
+  protected urlCita(sede: Sede): string {
+    return urlWhatsApp(sede.whatsapp, MENSAJES.cita(sede));
   }
 }

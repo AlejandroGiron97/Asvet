@@ -1,0 +1,31 @@
+@if (servicio()) {
+  <dialog #dialogo aria-labelledby="titulo-agenda" (cancel)="$event.preventDefault(); cerrar()"
+          class="bg-transparent p-4 m-auto max-w-[26rem] w-full backdrop:bg-marca-profundo/70 animate-fadeIn">
+    <div class="bg-white dark:bg-gray-800 rounded-[2rem] shadow-2xl p-8 w-full relative animate-fadeInUp transition-colors duration-300">
+
+      <button type="button" (click)="cerrar()" aria-label="Cerrar"
+              class="absolute top-4 right-4 text-gray-500 dark:text-gray-400 hover:text-marca-texto dark:hover:text-white transition-colors">
+        <app-icono nombre="cerrar" tamano="w-8 h-8" />
+      </button>
+
+      <div class="text-center mb-6 mt-2">
+        <div class="bg-marca-suave dark:bg-marca-oscuro text-marca-texto dark:text-marca-claro w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+          <app-icono nombre="whatsapp" class="scale-150" />
+        </div>
+        <h2 id="titulo-agenda" class="text-2xl font-extrabold text-marca-texto dark:text-marca-claro mb-1">Agendar Cita</h2>
+        <p class="text-gray-600 dark:text-gray-300 mb-2">Servicio: <span class="font-bold text-acento-texto dark:text-acento-claro">{{ servicio() }}</span></p>
+        <p class="text-gray-600 dark:text-gray-300 text-sm">¿En qué sede te gustaría ser atendido?</p>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        @for (sede of sedes; track sede.id) {
+          <button type="button" (click)="agendar(sede)"
+                  class="bg-whatsapp hover:bg-whatsapp-hover text-white font-bold py-4 px-6 rounded-xl transition-colors shadow-md flex items-center justify-center gap-2">
+            <app-icono nombre="pin" /> Sede {{ sede.nombre }}
+          </button>
+        }
+      </div>
+
+    </div>
+  </dialog>
+}

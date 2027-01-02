@@ -17,7 +17,7 @@ body::before {
   position: fixed;
   top: 0; left: 0;
   width: 100%; height: 100%;
-  background-image: url('../public/img/fond_pet.webp');
+  background-image: url('../public/img/v2/fond_pet.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -35,4 +35,19 @@ html.dark body::before {
 /* ── Dark mode: fondo base oscuro para que no haya zonas blancas ── */
 html.dark body {
   background-color: #0f172a;
+}
+
+/* ── Accesibilidad ── */
+:focus-visible {
+  outline: 3px solid theme('colors.acento.DEFAULT');
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }

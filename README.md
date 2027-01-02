@@ -1,6 +1,15 @@
 # AsvetApp
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.6.
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.6 y actualizado a Angular 21 LTS.
+
+## Estructura
+
+- `src/app/core`: configuración (`config`), contenido (`data`), modelos, servicios y utilidades. Para cambiar un teléfono, servicio, vacante o mensaje, editar `core/data` o `core/config`.
+- `src/app/shared`: componentes reutilizables.
+- `src/app/layout`: encabezado y pie de página.
+- `src/app/pages`: una carpeta por página.
+
+Los colores están en `tailwind.config.js`.
 
 ## Development server
 
@@ -46,13 +55,13 @@ ng test
 
 ## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+Con Google Chrome instalado:
 
 ```bash
-ng e2e
+npm run e2e
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Compila y recorre todos los flujos en escritorio y móvil. Bloquea Google Ads y WhatsApp, así que no genera conversiones reales. Las capturas quedan en `e2e/resultados`.
 
 ## Additional Resources
 

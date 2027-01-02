@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-317889940"></script>
@@ -26,14 +26,75 @@
   <meta property="og:url"         content="https://asvets.com/">
   <meta property="og:title"       content="ASVET | Clínica Veterinaria Manizales y Pereira">
   <meta property="og:description" content="Excelencia veterinaria en cada detalle. Urgencias 24/7, cirugía, laboratorio y más en Manizales y Pereira.">
-  <meta property="og:image"       content="https://asvets.com/img/Asvet.webp">
+  <meta property="og:image"       content="https://asvets.com/img/v2/og-asvet.jpg">
+
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:locale"       content="es_CO">
+  <meta property="og:site_name"    content="ASVET Clínica Veterinaria">
+  <meta name="twitter:card"        content="summary_large_image">
+
+  <!-- ── Datos estructurados para Google. Si cambia un dato, cambiarlo también en core/contacto.ts ── -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VeterinaryCare",
+      "@id": "https://asvets.com/#manizales",
+      "name": "ASVET Clínica Veterinaria - Sede Manizales",
+      "url": "https://asvets.com/#manizales",
+      "image": "https://asvets.com/img/v2/sede_manizales.webp",
+      "logo": "https://asvets.com/img/v2/Asvet.webp",
+      "telephone": [
+        "+573117771849",
+        "+576068886533"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Cra 25A # 53A-66, Barrio la Arboleda",
+        "addressLocality": "Manizales",
+        "addressRegion": "Caldas",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://www.facebook.com/asvetsas/",
+        "https://www.instagram.com/asvet_clinicaveterinaria/"
+      ]
+    },
+    {
+      "@type": "VeterinaryCare",
+      "@id": "https://asvets.com/#pereira",
+      "name": "ASVET Clínica Veterinaria - Sede Pereira",
+      "url": "https://asvets.com/#pereira",
+      "image": "https://asvets.com/img/v2/sede_pereira.webp",
+      "logo": "https://asvets.com/img/v2/Asvet.webp",
+      "telephone": [
+        "+573007493929",
+        "+576063147471"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Cra 12B # 08-48, Barrio los Rosales",
+        "addressLocality": "Pereira",
+        "addressRegion": "Risaralda",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://www.facebook.com/asvetsas/",
+        "https://www.instagram.com/asvet_clinicaveterinaria/"
+      ]
+    }
+  ]
+}
+  </script>
 
   <!-- ── Performance: preload primera imagen del slider (LCP) ── -->
-  <link rel="preload" as="image" href="img/hero_1O.webp" media="(min-width: 769px)">
-  <link rel="preload" as="image" href="img/hero_1O.webp" media="(max-width: 768px)">
+  <link rel="preload" as="image" fetchpriority="high" href="img/v2/hero_1O.webp" media="(min-width: 769px)">
+  <link rel="preload" as="image" fetchpriority="high" href="img/v2/hero_1O_movil.webp" media="(max-width: 768px)">
 
   <!-- ── Favicon ── -->
-  <link rel="icon" type="image/png" href="img/Asvet.webp">
+  <link rel="icon" type="image/webp" href="img/v2/Asvet.webp">
 </head>
 <body>
   <app-root></app-root>

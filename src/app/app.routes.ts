@@ -1,20 +1,23 @@
 import { Routes } from '@angular/router';
+import { RUTAS } from '@core/config/rutas';
+import { SEO } from '@core/config/seo';
+import { seoDeRuta } from '@core/services/seo.strategy';
 
 export const routes: Routes = [
   {
-    path: '',
-    loadComponent: () =>
-      import('./pages/home/home.component').then(m => m.HomeComponent)
+    path: RUTAS.inicio,
+    ...seoDeRuta(SEO.inicio),
+    loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent)
   },
   {
-    path: 'empleos',
-    loadComponent: () =>
-      import('./components/empleos/empleos.component').then(m => m.EmpleosComponent)
+    path: RUTAS.empleos,
+    ...seoDeRuta(SEO.empleos),
+    loadComponent: () => import('./pages/empleos/empleos.component').then(m => m.EmpleosComponent)
   },
   {
-    path: 'especializaciones',
-    loadComponent: () =>
-      import('./pages/especializaciones/especializaciones.component').then(m => m.EspecializacionesComponent)
+    path: RUTAS.especialidades,
+    ...seoDeRuta(SEO.especialidades),
+    loadComponent: () => import('./pages/especializaciones/especializaciones.component').then(m => m.EspecializacionesComponent)
   },
-  { path: '**', redirectTo: '' }
+  { path: '**', redirectTo: RUTAS.inicio }
 ];

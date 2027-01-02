@@ -1,37 +1,32 @@
-import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { SEDES } from '@core/data/sedes';
+import { SedeId } from '@core/models/sede';
+import { TituloSeccionComponent } from '@shared/titulo-seccion/titulo-seccion.component';
+import { TarjetaSedeComponent } from './tarjeta-sede/tarjeta-sede.component';
 
 @Component({
   selector: 'app-locations',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './locations.component.html',
-  styleUrl: './locations.component.scss'
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [TarjetaSedeComponent, TituloSeccionComponent],
+  template: `
+    <section class="py-16 md:py-24 bg-gray-50/90 dark:bg-gray-900/90 transition-colors duration-300">
+      <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+        <app-titulo-seccion titulo="Visítanos" subtitulo="Encuentra la sede más cercana para la atención de tu mascota." />
+        <div [class]="sedes().length > 1 ? 'grid grid-cols-1 xl:grid-cols-2 gap-12' : 'max-w-5xl mx-auto'">
+          @for (sede of sedes(); track sede.id) {
+            <app-tarjeta-sede [sede]="sede" />
+          }
+        </div>
+      </div>
+    </section>
+  `
 })
 export class LocationsComponent {
-  @Input() sedeSeleccionada: 'manizales' | 'pereira' | 'ambas' = 'ambas';
+  /** null muestra todas las sedes. */
+  readonly sedeSeleccionada = input<SedeId | null>(null);
 
-  fotoManizales: string = 'img/sede_manizales.webp';
-  fotoPereira:   string = 'img/sede_pereira.webp';
-  
-  // Imágenes para el mapa clickeable
-  mapaManizalesImg: string = 'img/maps_manizales.webp';
-  mapaPereiramg: string = 'img/maps_pereira.webp';
-
-  // Controlan si ya se cargó el iframe real
-  mapaManizalesActivo = false;
-  mapaPerieraActivo   = false;
-  
-  // Abrir Google Maps
-  abrirMapsManizales(): void {
-    window.open('https://www.google.com/maps/search/Cra+25A+%2353A-66+Manizales+Colombia', '_blank');
-  }
-  
-  abrirMapsPereira(): void {
-    window.open('https://www.google.com/maps/place/Asvet+Cl%C3%ADnica+Veterinaria/@4.8105666,-75.6978202,16z/data=!4m10!1m2!2m1!1sCra+12B+%23+08-48,+Barrio+los+Rosales+pereira!3m6!1s0x8e38870032c3c381:0x9ae9e1964c056db2!8m2!3d4.808318!4d-75.6859568!15sCitDcmEgMTJCICMgMDgtNDgsIEJhcnJpbyBsb3MgUm9zYWxlcyBwZXJlaXJhWioiKGNyYSAxMmIgMDggNDggYmFycmlvIGxvcyByb3NhbGVzIHBlcmVpcmGSAR5lbWVyZ2VuY3lfdmV0ZXJpbmFyaWFuX3NlcnZpY2WaASNDaFpEU1VoTk1HOW5TMFZKUTBGblNVTmZiVXRVWDFSbkVBReABAPoBBAgAED8!16s%2Fg%2F11y9rt0lsr?hl=es-US&entry=ttu&g_ep=EgoyMDI2MDQyMi4wIKXMDSoASAFQAw%3D%3D', '_blank');
-  }
-
-  registrarConversion(): void {
-    (window as any).gtag('event', 'conversion', { send_to: 'AW-317889940' });
-  }
+  protected readonly sedes = computed(() => {
+    const id = this.sedeSeleccionada();
+    return id ? SEDES.filter(sede => sede.id === id) : SEDES;
+  });
 }
