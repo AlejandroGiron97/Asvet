@@ -19,6 +19,13 @@ describe('ContactoService', () => {
     expect(ventana.gtag).toHaveBeenCalledOnceWith('event', 'conversion', { send_to: GOOGLE_ADS_DESTINO });
   });
 
+  it('abre WhatsApp sin registrar conversión cuando no es una cita', () => {
+    const ventana = { open: jasmine.createSpy('open'), gtag: jasmine.createSpy('gtag') };
+    crear(ventana).abrirWhatsAppSinConversion('573000000000', 'Hola');
+    expect(ventana.open).toHaveBeenCalledOnceWith('https://wa.me/573000000000?text=Hola', '_blank');
+    expect(ventana.gtag).not.toHaveBeenCalled();
+  });
+
   it('sigue abriendo WhatsApp si un bloqueador quitó gtag', () => {
     const ventana = { open: jasmine.createSpy('open') };
     crear(ventana).abrirWhatsApp('573000000000', 'Hola');

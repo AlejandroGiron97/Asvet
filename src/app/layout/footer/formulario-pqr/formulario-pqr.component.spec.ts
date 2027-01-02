@@ -5,10 +5,10 @@ import { ContactoService } from '@core/services/contacto.service';
 import { FormularioPqrComponent } from './formulario-pqr.component';
 
 describe('FormularioPqrComponent', () => {
-  const contacto = jasmine.createSpyObj<ContactoService>('ContactoService', ['abrirWhatsApp']);
+  const contacto = jasmine.createSpyObj<ContactoService>('ContactoService', ['abrirWhatsAppSinConversion']);
 
   function crear() {
-    contacto.abrirWhatsApp.calls.reset();
+    contacto.abrirWhatsAppSinConversion.calls.reset();
     TestBed.configureTestingModule({ providers: [{ provide: ContactoService, useValue: contacto }] });
     const fixture = TestBed.createComponent(FormularioPqrComponent);
     fixture.detectChanges();
@@ -26,7 +26,7 @@ describe('FormularioPqrComponent', () => {
     fixture.detectChanges();
     jasmine.clock().tick(1000);
     expect(html.querySelector('[role=alert]')).toBeTruthy();
-    expect(contacto.abrirWhatsApp).not.toHaveBeenCalled();
+    expect(contacto.abrirWhatsAppSinConversion).not.toHaveBeenCalled();
   });
 
   it('envía el mensaje y luego limpia el formulario', () => {
@@ -36,7 +36,7 @@ describe('FormularioPqrComponent', () => {
     html.querySelector('button')!.click();
     fixture.detectChanges();
     jasmine.clock().tick(600);
-    expect(contacto.abrirWhatsApp).toHaveBeenCalledOnceWith(WHATSAPP_PRINCIPAL, MENSAJES.pqr('sugerencia', 'Más parqueaderos'));
+    expect(contacto.abrirWhatsAppSinConversion).toHaveBeenCalledOnceWith(WHATSAPP_PRINCIPAL, MENSAJES.pqr('sugerencia', 'Más parqueaderos'));
     jasmine.clock().tick(3000);
     expect([motivo.value, mensaje.value]).toEqual(['', '']);
   });

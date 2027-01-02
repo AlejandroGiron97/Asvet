@@ -16,7 +16,7 @@ Dependencias en un solo sentido: `pages` y `layout` → `shared` → `core`.
 | Hero o reseñas | `core/data/galerias.ts` |
 
 ## Patrones en uso
-- **Fachada** `ContactoService`: abre WhatsApp y registra la conversión en un solo paso.
+- **Fachada** `ContactoService`: abre WhatsApp y registra la conversión en un solo paso; `abrirWhatsAppSinConversion` para lo que no es una cita.
 - **Adaptador** `Analitica` → `GoogleAdsAnalitica`: cambiar de proveedor es otra implementación en `app.config.ts`.
 - **Fábrica** `crearCarrusel(total)`: avance automático, pausa y limpieza al destruirse.
 - **Estrategia** `SeoStrategy`: título, descripción y canonical por ruta.

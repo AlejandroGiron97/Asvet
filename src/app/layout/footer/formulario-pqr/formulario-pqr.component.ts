@@ -49,7 +49,7 @@ export class FormularioPqrComponent {
 
   private abrirWhatsApp(mensaje: string): void {
     this.estado.set('enviado');
-    this.contacto.abrirWhatsApp(WHATSAPP_PRINCIPAL, mensaje);
+    this.contacto.abrirWhatsAppSinConversion(WHATSAPP_PRINCIPAL, mensaje);
     setTimeout(() => this.reiniciar(), DURACION_CONFIRMACION_MS);
   }
 
