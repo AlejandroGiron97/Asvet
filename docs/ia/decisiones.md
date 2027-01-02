@@ -11,3 +11,4 @@
 - **Lighthouse en móvil varía mucho entre corridas:** comparar siempre alternando versiones y con el portátil conectado a la corriente.
 - **El modal y la PQR revisan su estado antes de enviar:** sin zone.js el botón se deshabilita unos milisegundos después del clic, y un doble clic abría WhatsApp dos veces.
 - **Hojas de vida y PQR no cuentan como conversión:** no son clientes nuevos y desviaban los anuncios.
+- **Despliegue a mano en SiteGround:** lo nuevo primero, `index.html` al final, vaciar la caché y solo entonces borrar los JS viejos; la caché sigue entregando el `index.html` anterior. No borrar `.htaccess`: no está en el repo.
