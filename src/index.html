@@ -94,7 +94,10 @@
   <link rel="preload" as="image" fetchpriority="high" href="img/v2/hero_1O_movil.webp" media="(max-width: 768px)">
 
   <!-- ── Favicon ── -->
-  <link rel="icon" type="image/webp" href="img/v2/Asvet.webp">
+  <!-- PNG cuadrado: varios navegadores móviles no usan WebP como ícono -->
+  <link rel="icon" type="image/png" sizes="96x96" href="icono-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 </head>
 <body>
   <app-root></app-root>
